@@ -129,7 +129,7 @@ function Get-ARUserFindings {
     $prefix    = "$($Config.managedGroupPrefix)"
     $groups    = @($User.groups | Where-Object { $_ })
     $managed   = @($groups | Where-Object { "$_" -like "$prefix*" })
-    $roles     = @($User.roles | Where-Object { $_ } | ForEach-Object { "$($_.name)" })
+    $roles     = @($User.roles | Where-Object { $_ -and "$($_.name)" } | ForEach-Object { "$($_.name)" })
     $mfa       = Get-ARUserMfa $User $Config
     $protected = Test-ARAccountMatch $upn @($Config.protectedAccounts)
 
@@ -313,7 +313,7 @@ function Invoke-ARAssessment {
         # Review items: every managed group and role, plus the account itself when an account-level rule fired
         $itemDefs = New-Object System.Collections.Generic.List[object]
         foreach ($g in @($u.groups | Where-Object { "$_" -like "$prefix*" })) { $itemDefs.Add(@('Group', "$g")) }
-        foreach ($r in @($u.roles | Where-Object { $_ })) { $itemDefs.Add(@('Role', "$($r.name)")) }
+        foreach ($r in @($u.roles | Where-Object { $_ -and "$($_.name)" })) { $itemDefs.Add(@('Role', "$($r.name)")) }
         if (@($uf | Where-Object { $_.AccessType -eq 'Account' }).Count) { $itemDefs.Add(@('Account', 'Account enabled')) }
 
         # A leaver or orphaned account loses all of its access, not only the sign-in
@@ -540,8 +540,9 @@ function Get-ARLiveSnapshot {
             department = $u.department; jobTitle = $u.jobTitle
             createdDateTime = $u.createdDateTime; lastSignInDateTime = $last
             mfaMethods = $mfa
-            groups = if ($membership.ContainsKey($id)) { $membership[$id].ToArray() } else { @() }
-            roles = if ($roles.ContainsKey($id)) { $roles[$id].ToArray() } else { @() }
+            # @(...) keeps empty and one-item lists as arrays, so they are saved as [] in snapshot.json, not {} (PS 5.1)
+            groups = @(if ($membership.ContainsKey($id)) { foreach ($x in $membership[$id]) { $x } })
+            roles = @(if ($roles.ContainsKey($id)) { foreach ($x in $roles[$id]) { $x } })
         })
     }
     [pscustomobject]@{

@@ -198,6 +198,48 @@ Describe 'End to end with the sample decisions' {
     }
 }
 
+Describe 'Live snapshot (Graph mocked)' {
+    BeforeAll {
+        Mock -ModuleName AccessReview Get-ARGraphAll {
+            switch -Wildcard ($Uri) {
+                '*organization*' { @(@{ displayName = 'Mock GmbH' }) }
+                '*signInActivity*' { throw 'Neither tenant is B2C or tenant does not have premium license' }
+                '*users?*' { @(
+                    @{ id = 'u1'; displayName = 'No Roles'; userPrincipalName = 'noroles@mock.example'; userType = 'Member'; accountEnabled = $true; employeeId = '1002'; createdDateTime = '2026-01-01T00:00:00Z' },
+                    @{ id = 'u2'; displayName = 'One Role'; userPrincipalName = 'onerole@mock.example'; userType = 'Member'; accountEnabled = $true; employeeId = $null; createdDateTime = '2026-01-01T00:00:00Z' }) }
+                '*groups?*' { @(@{ id = 'g1'; displayName = 'GRP-AllStaff' }) }
+                '*groups/g1/members*' { @(@{ id = 'u1' }) }
+                '*roleAssignments*' { @(@{ id = 'ra1'; principalId = 'u2'; roleDefinition = @{ displayName = 'Global Administrator' } }) }
+                '*authentication/methods*' { @(@{ '@odata.type' = '#microsoft.graph.passwordAuthenticationMethod' }) }
+                default { @() }
+            }
+        }
+        $Live = Get-ARLiveSnapshot -Config $Config
+        $RoundTrip = $Live | ConvertTo-Json -Depth 8 | ConvertFrom-Json
+    }
+    It 'falls back when sign-in activity needs a licence' { $Live.signInActivityAvailable | Should -BeFalse }
+    It 'saves empty and one-item lists as JSON arrays (regression: "roles": {})' {
+        $json = $Live | ConvertTo-Json -Depth 8
+        $json | Should -Not -Match '"roles":\s*\{\s*\}'
+        $json | Should -Not -Match '"groups":\s*\{\s*\}'
+        @($RoundTrip.users[0].roles).Count | Should -Be 0
+        @($RoundTrip.users[0].groups) | Should -Be @('GRP-AllStaff')
+        @($RoundTrip.users[1].roles)[0].name | Should -Be 'Global Administrator'
+    }
+    It 'gives the same findings before and after saving to snapshot.json' {
+        $before = @((Get-Assessment $Live).Findings | ForEach-Object { "$($_.UPN)|$($_.RuleId)|$($_.Access)" } | Sort-Object)
+        $after = @((Get-Assessment $RoundTrip).Findings | ForEach-Object { "$($_.UPN)|$($_.RuleId)|$($_.Access)" } | Sort-Object)
+        $after | Should -Be $before
+        $after | Should -Not -Contain 'noroles@mock.example|AR-009|'
+        @($after | Where-Object { $_ -like 'noroles@*|AR-00[89]|*' }).Count | Should -Be 0
+    }
+    It 'ignores an empty role object from an older snapshot' {
+        $s = Get-Snapshot
+        ($s.users | Where-Object userPrincipalName -like 'isaiah*').roles = [pscustomobject]@{}
+        Get-RuleUsers (Get-Assessment $s) 'AR-009' | Should -Not -Contain 'isaiah.langer@nordgrid.example'
+    }
+}
+
 Describe 'Helpers' {
     It 'converts Graph method types' {
         ConvertTo-ARMethodType '#microsoft.graph.microsoftAuthenticatorAuthenticationMethod' | Should -Be 'microsoftAuthenticator'

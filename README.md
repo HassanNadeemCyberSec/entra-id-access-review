@@ -101,7 +101,7 @@ Campaign output goes to `reviews/`, which is excluded from Git because it contai
 | `scripts/Start-AccessReview.ps1` | Starts a campaign (snapshot, findings, review files, HTML report) |
 | `scripts/Complete-AccessReview.ps1` | Validates decisions, remediates, writes the evidence |
 | `config/review-policy.json` | Department groups, SoD rules, critical roles, thresholds, reviewers, exceptions |
-| `tests/AccessReview.Tests.ps1` | 58 Pester tests (each rule fires and stays quiet, routing, validation, guards, end to end) |
+| `tests/AccessReview.Tests.ps1` | 62 Pester tests (each rule fires and stays quiet, routing, validation, guards, Graph reads with mocks, end to end) |
 
 ```powershell
 Invoke-Pester .\tests
