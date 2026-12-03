@@ -82,6 +82,34 @@ Install-Module Microsoft.Graph.Authentication -Scope CurrentUser
 | Complete (changes) | adds `GroupMember.ReadWrite.All`, `RoleManagement.ReadWrite.Directory`, `User.EnableDisableAccount.All` |
 
 The HR file defaults to `data/lab-hr.csv` (the same fictional HR export as Project 1); use `-HrPath` for another one.
+
+## Lab results: NordGrid GmbH (live run, 3 December 2026)
+
+I ran a full campaign against my lab tenant: 9 accounts and 24 access items, on the free tier, so AR-013 was skipped.
+
+| | Finding | Decision | Result |
+|---|---|---|---|
+| Critical | The personal Microsoft account I created the tenant with still held **Global Administrator**. It is not linked to HR and its MFA is not visible to the tenant (AR-009, AR-003). | **Remove** the role. Admin work is done with a separate cloud admin account; a break-glass account covers emergencies. | Role removed. The two-Global-Administrator guard checked that two remained. |
+| High | **Megan Bowen** is in Finance groups, but HR lists her in Sales (AR-005). This was left over from the Project 1 mover test, after the HR file was reset. | **Remove** `GRP-Dept-Finance` and `GRP-App-ERP`. | Both memberships removed. |
+| Medium | Five test users have no MFA method registered (AR-010). | **Keep**, with justification: they have never signed in, and MFA is registered at first sign-in. | Still listed, as accepted. |
+
+**Findings: 1 Critical and 2 High before, 0 Critical and 0 High after.** Every decision, its reviewer and its
+justification are kept in the campaign folder. The evidence report below has the personal account redacted.
+
+![Live evidence report](screenshots/03-live-evidence.png)
+
+<details><summary>Live review report (start of the campaign)</summary>
+
+![Live review report](screenshots/04-live-review-report.png)
+
+</details>
+
+**Bug found by the live run:** in Windows PowerShell 5.1, users without admin roles were saved to
+`snapshot.json` as `"roles": {}` instead of `[]`. When the file was read back, each of them seemed to hold one
+unnamed role, so the "before" count in the evidence showed 6 Critical instead of 1. The `-WhatIf` preview
+caught it before anything changed; the plan itself was correct, because it reads the tenant fresh. Fixed in
+the snapshot code and in the rules, with regression tests that mock Microsoft Graph and compare findings
+before and after the JSON round trip.
 Campaign output goes to `reviews/`, which is excluded from Git because it contains tenant data.
 
 ## Safety guards

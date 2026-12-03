@@ -561,6 +561,7 @@ function Get-ARLiveSnapshot {
 function ConvertTo-ARHtmlTable {
     param($Rows, [string[]]$Columns, [string]$BadgeColumn)
     $enc = { param($v) [System.Net.WebUtility]::HtmlEncode("$v") }
+    if (-not @($Rows | Where-Object { $_ }).Count) { return '<p>None.</p>' }
     $sb = New-Object System.Text.StringBuilder
     [void]$sb.Append('<table><thead><tr>')
     foreach ($c in $Columns) { [void]$sb.Append("<th>$(& $enc $c)</th>") }
