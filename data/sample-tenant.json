@@ -1,0 +1,141 @@
+{
+  "tenantName": "NordGrid GmbH (sample data)",
+  "snapshotDate": "2026-12-01T09:00:00Z",
+  "signInActivityAvailable": true,
+  "groups": [
+    { "id": "g-allstaff", "displayName": "GRP-AllStaff" },
+    { "id": "g-it", "displayName": "GRP-Dept-IT" },
+    { "id": "g-vpnadmin", "displayName": "GRP-App-VPN-Admin" },
+    { "id": "g-hr", "displayName": "GRP-Dept-HR" },
+    { "id": "g-hris", "displayName": "GRP-App-HRIS" },
+    { "id": "g-finance", "displayName": "GRP-Dept-Finance" },
+    { "id": "g-erp", "displayName": "GRP-App-ERP" },
+    { "id": "g-sales", "displayName": "GRP-Dept-Sales" },
+    { "id": "g-crm", "displayName": "GRP-App-CRM" }
+  ],
+  "users": [
+    {
+      "id": "u-1001", "displayName": "Megan Bowen", "userPrincipalName": "megan.bowen@nordgrid.example",
+      "userType": "Member", "accountEnabled": true, "employeeId": "1001", "department": "Finance", "jobTitle": "Financial Analyst",
+      "createdDateTime": "2024-02-20T08:00:00Z", "lastSignInDateTime": "2026-11-30T08:12:00Z",
+      "mfaMethods": ["microsoftAuthenticator"],
+      "groups": ["GRP-AllStaff", "GRP-Dept-Finance", "GRP-App-ERP", "GRP-Dept-Sales", "GRP-App-CRM"],
+      "roles": []
+    },
+    {
+      "id": "u-1002", "displayName": "Alex Wilber", "userPrincipalName": "alex.wilber@nordgrid.example",
+      "userType": "Member", "accountEnabled": true, "employeeId": "1002", "department": "IT", "jobTitle": "IT Support Analyst",
+      "createdDateTime": "2023-06-01T08:00:00Z", "lastSignInDateTime": "2026-11-29T07:40:00Z",
+      "mfaMethods": ["microsoftAuthenticator", "phone"],
+      "groups": ["GRP-AllStaff", "GRP-Dept-IT", "GRP-App-VPN-Admin"],
+      "roles": [ { "name": "User Administrator", "assignmentId": "ra-alex-ua" } ]
+    },
+    {
+      "id": "u-1003", "displayName": "Adele Vance", "userPrincipalName": "adele.vance@nordgrid.example",
+      "userType": "Member", "accountEnabled": true, "employeeId": "1003", "department": "Finance", "jobTitle": "Accountant",
+      "createdDateTime": "2022-01-05T08:00:00Z", "lastSignInDateTime": "2026-11-27T16:30:00Z",
+      "mfaMethods": ["microsoftAuthenticator"],
+      "groups": ["GRP-AllStaff", "GRP-Dept-Finance", "GRP-App-ERP"],
+      "roles": []
+    },
+    {
+      "id": "u-1004", "displayName": "Lee Gu", "userPrincipalName": "lee.gu@nordgrid.example",
+      "userType": "Member", "accountEnabled": false, "employeeId": "1004", "department": "HR", "jobTitle": "HR Coordinator",
+      "createdDateTime": "2026-10-28T08:00:00Z", "lastSignInDateTime": "2026-11-29T12:00:00Z",
+      "mfaMethods": ["microsoftAuthenticator"],
+      "groups": ["GRP-Dept-HR", "GRP-App-HRIS"],
+      "roles": []
+    },
+    {
+      "id": "u-1006", "displayName": "Isaiah Langer", "userPrincipalName": "isaiah.langer@nordgrid.example",
+      "userType": "Member", "accountEnabled": true, "employeeId": "1006", "department": "Sales", "jobTitle": "Sales Associate",
+      "createdDateTime": "2025-11-20T08:00:00Z", "lastSignInDateTime": "2026-08-01T09:00:00Z",
+      "mfaMethods": [],
+      "groups": ["GRP-AllStaff", "GRP-Dept-Sales", "GRP-App-CRM"],
+      "roles": []
+    },
+    {
+      "id": "u-1007", "displayName": "Johanna Lorenz", "userPrincipalName": "johanna.lorenz@nordgrid.example",
+      "userType": "Member", "accountEnabled": true, "employeeId": "1007", "department": "IT", "jobTitle": "Systems Administrator",
+      "createdDateTime": "2021-08-25T08:00:00Z", "lastSignInDateTime": "2026-11-30T10:05:00Z",
+      "mfaMethods": ["microsoftAuthenticator", "fido2"],
+      "groups": ["GRP-AllStaff", "GRP-Dept-IT", "GRP-App-VPN-Admin"],
+      "roles": [
+        { "name": "Global Administrator", "assignmentId": "ra-johanna-ga" },
+        { "name": "Security Administrator", "assignmentId": "ra-johanna-sec" }
+      ]
+    },
+    {
+      "id": "u-1010", "displayName": "Grady Archie", "userPrincipalName": "grady.archie@nordgrid.example",
+      "userType": "Member", "accountEnabled": true, "employeeId": "1010", "department": "Finance", "jobTitle": "Payroll Specialist",
+      "createdDateTime": "2025-03-25T08:00:00Z", "lastSignInDateTime": "2026-11-30T11:00:00Z",
+      "mfaMethods": ["microsoftAuthenticator"],
+      "groups": ["GRP-AllStaff", "GRP-Dept-Finance", "GRP-App-ERP", "GRP-App-HRIS"],
+      "roles": []
+    },
+    {
+      "id": "u-1012", "displayName": "Pradeep Gupta", "userPrincipalName": "pradeep.gupta@nordgrid.example",
+      "userType": "Member", "accountEnabled": true, "employeeId": "1012", "department": "Sales", "jobTitle": "Sales Associate",
+      "createdDateTime": "2026-11-10T08:00:00Z", "lastSignInDateTime": null,
+      "mfaMethods": [],
+      "groups": ["GRP-AllStaff", "GRP-Dept-Sales"],
+      "roles": []
+    },
+    {
+      "id": "u-tom", "displayName": "Tom Becker", "userPrincipalName": "tom.becker@nordgrid.example",
+      "userType": "Member", "accountEnabled": true, "employeeId": "0999", "department": "Sales", "jobTitle": "Sales Manager",
+      "createdDateTime": "2020-04-01T08:00:00Z", "lastSignInDateTime": "2026-11-15T14:00:00Z",
+      "mfaMethods": ["microsoftAuthenticator"],
+      "groups": ["GRP-AllStaff", "GRP-Dept-Sales", "GRP-App-CRM"],
+      "roles": []
+    },
+    {
+      "id": "u-weber", "displayName": "Christian Weber (external consultant)", "userPrincipalName": "c.weber@nordgrid.example",
+      "userType": "Member", "accountEnabled": true, "employeeId": null, "department": null, "jobTitle": "Consultant",
+      "createdDateTime": "2025-02-01T08:00:00Z", "lastSignInDateTime": "2026-05-04T09:30:00Z",
+      "mfaMethods": [],
+      "groups": [],
+      "roles": [ { "name": "Global Administrator", "assignmentId": "ra-weber-ga" } ]
+    },
+    {
+      "id": "u-printscan", "displayName": "Print and Scan Service", "userPrincipalName": "svc-printscan@nordgrid.example",
+      "userType": "Member", "accountEnabled": true, "employeeId": null, "department": null, "jobTitle": null,
+      "createdDateTime": "2024-01-15T08:00:00Z", "lastSignInDateTime": "2026-11-30T06:00:00Z",
+      "mfaMethods": [],
+      "groups": ["GRP-AllStaff"],
+      "roles": []
+    },
+    {
+      "id": "u-admin", "displayName": "NordGrid Admin", "userPrincipalName": "admin@nordgrid.example",
+      "userType": "Member", "accountEnabled": true, "employeeId": null, "department": null, "jobTitle": null,
+      "createdDateTime": "2025-11-30T08:00:00Z", "lastSignInDateTime": "2026-11-30T18:00:00Z",
+      "mfaMethods": ["microsoftAuthenticator"],
+      "groups": [],
+      "roles": [ { "name": "Global Administrator", "assignmentId": "ra-admin-ga" } ]
+    },
+    {
+      "id": "u-bg1", "displayName": "Emergency Access 01", "userPrincipalName": "breakglass01@nordgrid.example",
+      "userType": "Member", "accountEnabled": true, "employeeId": null, "department": null, "jobTitle": null,
+      "createdDateTime": "2025-11-30T08:00:00Z", "lastSignInDateTime": "2026-09-01T10:00:00Z",
+      "mfaMethods": ["fido2"],
+      "groups": [],
+      "roles": [ { "name": "Global Administrator", "assignmentId": "ra-bg1-ga" } ]
+    },
+    {
+      "id": "u-bg2", "displayName": "Emergency Access 02", "userPrincipalName": "breakglass02@nordgrid.example",
+      "userType": "Member", "accountEnabled": true, "employeeId": null, "department": null, "jobTitle": null,
+      "createdDateTime": "2025-11-30T08:00:00Z", "lastSignInDateTime": "2026-09-01T10:05:00Z",
+      "mfaMethods": ["fido2"],
+      "groups": [],
+      "roles": [ { "name": "Global Administrator", "assignmentId": "ra-bg2-ga" } ]
+    },
+    {
+      "id": "u-guest", "displayName": "Sam Partner (Contoso Consulting)", "userPrincipalName": "sam_contoso.example#EXT#@nordgrid.example",
+      "userType": "Guest", "accountEnabled": true, "employeeId": null, "department": null, "jobTitle": null,
+      "createdDateTime": "2026-03-01T08:00:00Z", "lastSignInDateTime": "2026-10-20T13:00:00Z",
+      "mfaMethods": null,
+      "groups": ["GRP-App-CRM"],
+      "roles": []
+    }
+  ]
+}

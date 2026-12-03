@@ -1,0 +1,36 @@
+# Runs the offline tests and a full simulated review campaign on every push and pull request.
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Pester 5+
+        shell: powershell
+        run: Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -Force -SkipPublisherCheck
+
+      - name: Run tests
+        shell: powershell
+        run: |
+          Import-Module Pester -MinimumVersion 5.5.0
+          $config = New-PesterConfiguration
+          $config.Run.Path = '.\tests'
+          $config.Run.Exit = $true
+          $config.Output.Verbosity = 'Detailed'
+          Invoke-Pester -Configuration $config
+
+      - name: Simulated review campaign (sample tenant)
+        shell: powershell
+        run: |
+          .\scripts\Start-AccessReview.ps1 -Simulate
+          .\scripts\Complete-AccessReview.ps1 -CampaignFolder .\reviews\AR-2026-12-01-sample -SampleDecisionsPath .\data\sample-decisions.csv -Confirm:$false

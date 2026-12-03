@@ -1,0 +1,77 @@
+{
+  "_comment": "NordGrid GmbH access review policy. Thresholds, expected access per department, segregation-of-duties rules, reviewers and approved exceptions.",
+  "managedGroupPrefix": "GRP-",
+  "baselineGroups": ["GRP-AllStaff"],
+  "departmentGroups": {
+    "IT":      ["GRP-Dept-IT", "GRP-App-VPN-Admin"],
+    "HR":      ["GRP-Dept-HR", "GRP-App-HRIS"],
+    "Finance": ["GRP-Dept-Finance", "GRP-App-ERP"],
+    "Sales":   ["GRP-Dept-Sales", "GRP-App-CRM"]
+  },
+  "sodRules": [
+    {
+      "id": "SOD-01",
+      "name": "Maintain employee records and run payments",
+      "groups": ["GRP-App-HRIS", "GRP-App-ERP"],
+      "reason": "One person could create a fictitious employee in the HR system and pay them through the ERP system."
+    },
+    {
+      "id": "SOD-02",
+      "name": "Administer remote access and approve finance",
+      "groups": ["GRP-App-VPN-Admin", "GRP-App-ERP"],
+      "reason": "An IT administrator with finance access could grant themselves remote access to payment functions without a second person."
+    }
+  ],
+  "criticalRoles": [
+    "Global Administrator",
+    "Privileged Role Administrator",
+    "Privileged Authentication Administrator",
+    "Application Administrator",
+    "Cloud Application Administrator",
+    "Conditional Access Administrator",
+    "Security Administrator"
+  ],
+  "maxGlobalAdmins": 4,
+  "staleAfterDays": 90,
+  "newAccountGraceDays": 14,
+  "mfaMethodTypes": [
+    "microsoftAuthenticator",
+    "fido2",
+    "phone",
+    "softwareOath",
+    "windowsHelloForBusiness",
+    "platformCredential"
+  ],
+  "reviewers": {
+    "IT": "IT manager",
+    "HR": "HR manager",
+    "Finance": "Finance manager",
+    "Sales": "Sales manager",
+    "Privileged": "CISO",
+    "Unassigned": "IAM team"
+  },
+  "protectedAccounts": ["breakglass01@*", "breakglass02@*"],
+  "exceptions": [
+    {
+      "account": "breakglass01@*",
+      "rules": ["AR-003"],
+      "reason": "Emergency access account: cloud-only by design, not in the HR system.",
+      "approvedBy": "CISO",
+      "expires": "2027-12-31"
+    },
+    {
+      "account": "admin@*",
+      "rules": ["AR-003"],
+      "reason": "Dedicated cloud admin account, separate from any daily account.",
+      "approvedBy": "CISO",
+      "expires": "2027-06-30"
+    },
+    {
+      "account": "svc-printscan@*",
+      "rules": ["AR-003"],
+      "reason": "Scan-to-email service account, temporary until the printer is replaced.",
+      "approvedBy": "IT manager",
+      "expires": "2026-10-31"
+    }
+  ]
+}
